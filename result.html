@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Your Result</h1>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2 id="resultTitle">Loading...</h2>
+        <p id="resultDesc"></p>
+    </div>
+
+    <a href="index.html">
+        <button>Go Home</button>
+    </a>
+
+</div>
+
+<script>
+let answers = JSON.parse(localStorage.getItem("answers"));
+
+if (!answers) {
+    document.getElementById("resultTitle").innerText = "⚠️ No Result";
+    document.getElementById("resultDesc").innerText = "Please answer the questions first.";
+} else {
+
+    let score = {
+        creative: 0,
+        leader: 0,
+        logical: 0,
+        social: 0
+    };
+
+    answers.forEach(a => {
+        score[a]++;
+    });
+
+    let title = "";
+    let desc = "";
+
+    if (score.creative >= score.leader &&
+        score.creative >= score.logical &&
+        score.creative >= score.social) {
+        title = "You are Creative 🎨";
+        desc = "You think outside the box and love ideas.";
+    }
+
+    else if (score.leader >= score.logical) {
+        title = "You are a Leader 👑";
+        desc = "You like control and guiding people.";
+    }
+
+    else if (score.logical >= score.social) {
+        title = "You are Logical 🧠";
+        desc = "You think deeply and make smart decisions.";
+    }
+
+    else {
+        title = "You are Social 🤝";
+        desc = "You enjoy people and teamwork.";
+    }
+
+    document.getElementById("resultTitle").innerText = title;
+    document.getElementById("resultDesc").innerText = desc;
+
+    localStorage.removeItem("answers");
+}
+</script>
+
+</body>
+</html>
